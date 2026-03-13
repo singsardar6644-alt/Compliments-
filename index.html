@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">My Chunumunuu 🌷</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Wife</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #4a4a4a;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        #compliment {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        button {
+            padding: 10px 25px;
+            font-size: 1rem;
+            background-color: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="compliment">Click the button for a surprise! ✨</div>
+    <button onclick="showCompliment()">Next Compliment 💖</button>
+</div>
+
+<script>
+    const compliments = [
+        "You are my greatest adventure. 🌍", "Your smile lights up the entire room. 😊",
+        "I love the way you laugh. 😂", "You are the most beautiful soul I know. 💖",
+        "Your intelligence constantly amazes me. 🧠", "You make every day better just by being in it. ☀️",
+        "I love your kindness toward everyone. 🌸", "You are my best friend. 👯‍♀️",
+        "Your strength inspires me daily. 💪", "I love our life together. 🏡",
+        "You have the best sense of humor. 🤣", "You make my heart skip a beat. 💓",
+        "You are my home. 🏠", "I love your passion for life. 🔥",
+        "You look absolutely stunning today. ✨", "You are my favorite person to talk to. 🗣️",
+        "Your cooking is the best, but you are better. 🍳", "I love your ambition. 🚀",
+        "You are an incredible listener. 👂", "You make even boring days fun. 🌈",
+        "I adore your unique perspective on things. 🎨", "You are so patient and caring. 🤗",
+        "You are the glue that holds us together. 🔗", "I am so lucky to be yours. 🍀",
+        "You have the most beautiful eyes. 👀", "Your hugs are the best medicine. 🫂",
+        "You are my sunshine on a cloudy day. 🌧️", "I love the way you care for others. 🌷",
+        "You are my rock. 🪨", "I love your creativity. 💡",
+        "You are a wonderful partner. 💍", "Your laugh is my favorite sound. 🎵",
+        "You are so brave and resilient. 🛡️", "You make me want to be a better man. 📈",
+        "I love your style and grace. 👗", "You are my dream come true. 🌙",
+        "You are constantly surprising me. 🎁", "I love your enthusiasm for new things. 🎊",
+        "You are so thoughtful. 🎁", "I love how you handle challenges. 🌟",
+        "You are my perfect match. 🧩", "I love our late-night talks. 🌙",
+        "You are my inspiration. 🌠", "I love your beautiful heart. ❤️",
+        "You make me feel so supported. 🤝", "You are such a hard worker. 💼",
+        "I love your adventurous spirit. ⛵", "You are incredibly talented. 🎭",
+        "You always know how to make me smile. 😁", "I love your perspective on life. 🗺️",
+        "You are the most generous person I know. 🎁", "I love your radiant energy. ✨",
+        "You are my queen. 👑", "I love the way you handle stress. 🧘‍♀️",
+        "You make me laugh until my stomach hurts. 😆", "You are so incredibly smart. 📚",
+        "I love your sense of wonder. 🔮", "You are the best teammate ever. ⚽",
+        "I love how you never give up. 🏃‍♀️", "You are simply radiant. ☀️",
+        "You bring so much joy into my life. 🎈", "I love your beautiful personality. 🌻",
+        "You are so full of life. ⚡", "I love the way you love me. 🥰",
+        "You are truly one of a kind. 💎", "You are my favorite person in the entire world. 🌎",
+        "I love how you celebrate little things. 🎉", "You are so incredibly kind-hearted. 💖",
+        "You make everything more beautiful. 🖼️", "I love your honesty. 💯",
+        "You are so dependable. ⚓", "I love your wild side. 🐆",
+        "You are so gentle and kind. 🕊️", "I love how you believe in me. 🙏",
+        "You are a visionary. 🔭", "I love your sense of style. 👠",
+        "You are so graceful under pressure. 🩰", "I love how we just 'click'. 🔋",
+        "You are my inspiration. 🎨", "I love your curiosity. 🧐",
+        "You are so easy to love. 😍", "I love your contagious joy. 🥳",
+        "You are a master of everything you do. 🏆", "I love how you keep me grounded. 🌍",
+        "You are so wonderfully weird in the best way. 🤪", "I love your warm embrace. 🫂",
+        "You make the future look exciting. 🎢", "You are my best decision. ✅",
+        "I love your inner peace. 🧘", "You are so brave. 🦁",
+        "I love your confidence. 💅", "You are my masterpiece. 🖼️",
+        "I love how you cherish our memories. 📸", "You are a gift to everyone. 🎁",
+        "I love your wit. 🧠", "You are the light of my life. 🕯️",
+        "I love our quiet moments. 🤫", "You are my heart and soul. 💜",
+        "I love you more than words can say. 💞", "You are just perfect to me. ✨"
+    ];
+
+    function showCompliment() {
+        const display = document.getElementById('compliment');
+        const randomIndex = Math.floor(Math.random() * compliments.length);
+        display.innerText = compliments[randomIndex];
+    }
+</script>
+
+</body>
+</html>
